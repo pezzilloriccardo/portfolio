@@ -1,0 +1,441 @@
+@font-face {
+    font-family: 'MioFont';
+    src: url('fonts/neue-haas-grot-text-55-roman.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap; /* evita salti del testo */
+}
+
+body {
+    padding: 0;
+    margin: 0;
+    font-family: 'Helvetica Neue', 'helvetica-neue-lt-pro', Helvetica, sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.14;
+    height: 100%;
+    overflow: hidden; /* Prevent body scrolling */
+}
+
+::selection {
+    color: rgb(52, 21, 252);
+    background: transparent;
+}
+
+.projects {
+    position: fixed;
+    padding: 10px;
+    width: 50%;
+}
+
+.down {
+    position: fixed;
+    bottom: 0;
+    padding: 10px;
+    width: 50%;
+}
+
+.info-container {
+    position: fixed;
+    top: 120px;
+    padding: 10px;
+    width: 50%;
+    overflow: hidden; /* Prevent overflow */
+}
+
+.num {
+    width: 5%;
+}
+.words {
+    width: 74%;
+}
+
+/* Keep every information field within the text column, clear of the gallery. */
+.text > :last-child,
+.team > :last-child,
+.links > :last-child,
+.year > :last-child,
+.type > :last-child {
+    width: 74%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.projects01, .projects02, .projects03, .projects04, .projects05, .projects06, .projects07, .projects08, .projects09, .projects10 {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 14%;
+    width: 100%;
+    height: auto;
+}
+
+.projects01:hover, .projects02:hover, .projects03:hover, .projects04:hover, .projects05:hover, .projects06:hover, .projects07:hover, .projects08:hover, .projects09:hover, .projects10:hover {
+    background-color: rgb(97, 97, 97);
+    cursor: pointer;
+    color: rgb(11, 255, 96);
+}
+
+.gallery {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 50%;
+    height: 100%; /* Set height for scrolling */
+    overflow-y: auto; /* Allow scrolling */
+    z-index: 1;
+}
+
+.gallery-item.active {
+    display: block; /* Show only the active gallery item */
+    z-index: 0;
+}
+
+/* Immagini fluide, niente stiramenti */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;  /* fondamentale */
+}
+
+
+/* Video: il contenitore riserva spazio (anti-CLS) */
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9; /* riserva spazio 16:9 */
+    overflow: hidden;
+}
+
+.video-container[data-index="1027"] {
+    aspect-ratio: 4 / 3;
+}
+
+/* Riempiono il box senza deformarsi */
+.video-thumbnail,
+.lazy-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Il video parte nascosto, come nel tuo JS */
+.lazy-video {
+    display: none;
+}
+
+video {
+    width: 100%;
+}
+
+/* Blocchi testo/info */
+.text, .team, .links, .year, .type {
+    /* Auto layout */
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding-left: 8%;
+    gap: 6%;
+    width: 100%;
+}
+
+.footer {
+    padding-bottom: 0;
+    /* Auto layout */
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 14%;
+    width: 100%;
+    background-color: white;
+    z-index: 0;
+}
+
+.selector-container {
+    position: absolute;
+    top: 170px;
+    left: 50%; /* Posizione orizzontale */
+    transform: translateX(-50%); /* Centra l'elemento */
+    width: 50px;
+    z-index: 2;
+}
+
+a {
+    text-decoration: none; /* Rimuove la sottolineatura */
+    color: inherit; /* Mantiene il colore del testo circostante */
+    cursor: default; /* Cambia il cursore a default, invece di "mano" */
+}
+a:hover {
+    background-color: white;
+    cursor: pointer;
+    color: rgb(52, 21, 252);
+    text-decoration: underline;
+}
+
+.selector img:hover {
+    cursor: pointer;
+    filter: invert(100%);
+}
+
+.aboutopen {
+    padding-bottom: 20px;
+    padding-left: 19%;
+    width: 74%;
+    display: none;
+    z-index: 1;
+    background-color: white;
+}
+
+.active {
+    background-color: rgb(52, 21, 252);
+    color: rgb(255, 43, 43);
+}
+
+.activetwo {
+    opacity: 30%;
+}
+
+.footer:hover {
+    background-color: rgb(52, 21, 252);
+    color: rgb(255, 43, 43);
+    cursor: pointer;
+}
+
+.projectsresp-container {
+    position: absolute;
+    z-index: 3;
+    padding-left: 6%;
+    padding-top: 10px;
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.142857;
+    font-family: inherit;
+}
+.projectsresp span {
+    background-color: white;
+}
+
+.text-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: white;
+    text-decoration: none;
+    z-index: 10;
+    padding-top: 10px;
+    overflow-x: visible;
+    margin: 0;
+}
+
+/* Layout speciale per i due video The North Face */
+.video-row {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 0; /* nessuno spazio tra i due */
+}
+
+.video-row .video-container {
+    flex: 1;   /* ciascun video prende metà larghezza */
+    width: 50%;
+}
+
+/* Riempiono il box del loro container (che ha aspect-ratio) */
+.video-row video,
+.video-row .video-thumbnail {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* Rapporto personalizzato per i due video TNF su desktop (se verticali) */
+.video-row .video-container[data-index="1064"],
+.video-row .video-container[data-index="1067"] {
+  aspect-ratio: 9 / 16;   /* cambia in 16/9 se i file sono orizzontali */
+}
+
+/* 📱 Mobile */
+@media (max-width: 600px) {
+  .video-row {
+    flex-direction: row;   /* affiancati */
+  }
+  .video-row .video-container {
+    width: 100%;              /* niente 50% su mobile */
+    aspect-ratio: 9 / 16;     /* usa il rapporto reale dei tuoi file (16/9 se orizzontali) */
+  }
+  .video-row video,
+  .video-row .video-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+
+/* A|X Armani Exchange: uniform, edge-to-edge image grid */
+.gallery-item[data-index="3"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  align-items: start;
+}
+.gallery-item[data-index="3"] img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: cover;
+}
+
+.gallery-item[data-index="3"] img.landscape {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+}
+
+.gallery-item[data-index="3"] .new-photo-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+}
+.gallery-item[data-index="3"] .new-photo-row img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+}
+
+.gallery-item[data-index="3"] .campaign-video {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.gallery-item[data-index="3"] .campaign-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery-item[data-index="3"] img.large {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+}
+.gallery-item[data-index="3"] .triple-photo-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+}
+.gallery-item[data-index="3"] .triple-photo-row img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+}
+
+
+/* Compact desktop/tablet layout: keep the index legible before the labels crowd. */
+@media (min-width: 601px) and (max-width: 950px) {
+  .projects > div {
+    gap: 14% !important;
+    padding-left: 0 !important;
+  }
+
+  /* Keep the title column fixed while the selected index shifts inward. */
+  .projects > div[style*="8%"] {
+    gap: 6% !important;
+    padding-left: 8% !important;
+  }
+
+  .projects > div > .num {
+    flex: 0 0 2em;
+    width: 2em;
+  }
+
+  .projects > div > div:not(.num) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .info .text > .num,
+  .info .team > .num,
+  .info .links > .num,
+  .info .year > .num,
+  .info .type > .num {
+    display: none;
+  }
+
+  .info .text,
+  .info .team,
+  .info .links,
+  .info .year,
+  .info .type {
+    gap: 0;
+    padding-left: calc(2em + 14%);
+  }
+
+  .info .text > :last-child,
+  .info .team > :last-child,
+  .info .links > :last-child,
+  .info .year > :last-child,
+  .info .type > :last-child {
+    width: 74%;
+  }
+
+  .down .footer > .num {
+    width: auto;
+  }
+}
+
+
+/* Tom Ford PRE SS27 gallery */
+.tom-ford-row {
+  display: grid;
+  width: 100%;
+  gap: 0;
+}
+.tom-ford-row.columns-1 { grid-template-columns: minmax(0, 1fr); }
+.tom-ford-row.columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tom-ford-row.columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tom-ford-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Keep the extended Tom Ford credits accessible on shorter screens. */
+.info[data-index="1"] {
+  max-height: calc(100vh - 175px);
+  overflow-y: auto;
+}
+
+
+/* Keep the campaign thumbnail inside its video frame. */
+.gallery-item[data-index="3"] .campaign-video .video-thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+/* Align the footer name with the project text column. */
+.down .footer {
+  display: grid;
+  grid-template-columns: 19% minmax(0, 1fr);
+  gap: 0;
+}
+.down .footer > .num { width: auto; }
+@media (min-width: 601px) and (max-width: 950px) {
+  .down .footer { grid-template-columns: calc(2em + 14%) minmax(0, 1fr); }
+}
