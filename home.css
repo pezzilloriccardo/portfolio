@@ -412,12 +412,6 @@ a:hover {
   height: auto;
 }
 
-/* Keep the extended Tom Ford credits accessible on shorter screens. */
-.info[data-index="1"] {
-  max-height: calc(100vh - 175px);
-  overflow-y: auto;
-}
-
 
 /* Keep the campaign thumbnail inside its video frame. */
 .gallery-item[data-index="3"] .campaign-video .video-thumbnail {
